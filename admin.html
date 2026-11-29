@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com">
 <title>مدیریت پی نت</title>
+<link rel="apple-touch-icon" href="pnet-icon.png"><link rel="icon" type="image/png" sizes="512x512" href="pnet-icon.png"><meta name="apple-mobile-web-app-title" content="مدیریت پی نت">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#eef4ff;color:#14233f;font-family:Tahoma,system-ui,sans-serif;line-height:1.8}
 main{max-width:480px;margin:auto;padding:16px}
 h1{font-size:1.3rem;text-align:center}
+h2{font-size:1.05rem;margin:0 0 6px;color:#1666d9}
+.card label+label{margin-top:8px}
 .card{background:#fff;border:1px solid #c9d9f2;border-radius:14px;padding:12px 14px;margin-bottom:10px}
 label{display:block;font-weight:bold}
 input[type=text],input[type=password],textarea{width:100%;font:inherit;font-size:16px;padding:9px;border:1px solid #b8c8e4;border-radius:10px;margin-top:6px;background:#fff;color:inherit}
@@ -50,15 +53,18 @@ button:disabled{opacity:.5}
 </main>
 <script>
 const API = "https://api.github.com/repos/pnet-ir/pnet-ir.github.io/contents/data.json";
+// اسم، حجم، زمان، قیمت (مقدارهای اولیه)
 const PLANS = [
-  ["۵ گیگ، یک‌ماهه", "۵۵٬۰۰۰"],
-  ["۱۵ گیگ، یک‌ماهه", "۱۴۵٬۰۰۰"],
-  ["۳۰ گیگ، یک‌ماهه", "۲۸۵٬۰۰۰"],
-  ["۵۰ گیگ، یک‌ماهه", "۴۳۰٬۰۰۰"],
-  ["۵۰ گیگ، سه‌ماهه", "۴۵۰٬۰۰۰"],
-  ["۱۰۰ گیگ، سه‌ماهه", "۸۵۰٬۰۰۰"],
-  ["۱۵۰ گیگ، شش‌ماهه", "۱٬۲۵۰٬۰۰۰"],
+  ["شروع", "۵ گیگ", "یک‌ماهه", "۵۵٬۰۰۰"],
+  ["اقتصادی", "۱۵ گیگ", "یک‌ماهه", "۱۴۵٬۰۰۰"],
+  ["استاندارد", "۳۰ گیگ", "یک‌ماهه", "۲۸۵٬۰۰۰"],
+  ["حرفه‌ای", "۵۰ گیگ", "یک‌ماهه", "۴۳۰٬۰۰۰"],
+  ["سه‌ماهه", "۵۰ گیگ", "سه‌ماهه", "۴۵۰٬۰۰۰"],
+  ["سه‌ماهه پلاس", "۱۰۰ گیگ", "سه‌ماهه", "۸۵۰٬۰۰۰"],
+  ["شش‌ماهه", "۱۵۰ گیگ", "شش‌ماهه", "۱٬۲۵۰٬۰۰۰"],
 ];
+const TEXTS = [["name", "اسم پلن"], ["volume", "حجم"], ["duration", "زمان"]];
+const persian = (value) => value.trim().replace(/[0-9]/g, (d) => String.fromCharCode(1776 + Number(d)));
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $("msg").textContent = text; };
 let token = "";
@@ -90,14 +96,17 @@ function problem(status) {
 
 function render(data) {
   $("plans").textContent = "";
-  PLANS.forEach(([name, original], i) => {
+  PLANS.forEach((original, i) => {
     const item = (data.plans || [])[i] || {};
     const card = document.createElement("div");
     card.className = "card";
-    card.innerHTML = '<label><span></span><input type="text" class="price" inputmode="numeric" dir="ltr"></label>' +
+    card.innerHTML = '<h2></h2>' +
+      TEXTS.map(([key, title]) => '<label>' + title + '<input type="text" class="' + key + '" maxlength="30"></label>').join("") +
+      '<label>قیمت (تومان)<input type="text" class="price" inputmode="numeric" dir="ltr"></label>' +
       '<label class="row"><input type="checkbox" class="out">ناموجود</label>';
-    card.querySelector("span").textContent = name + " (تومان)";
-    card.querySelector(".price").value = item.price || original;
+    TEXTS.forEach(([key], n) => { card.querySelector("." + key).value = item[key] || original[n]; });
+    card.querySelector("h2").textContent = "پلن " + (i + 1).toLocaleString("fa-IR") + ": " + (item.name || original[0]);
+    card.querySelector(".price").value = item.price || original[3];
     card.querySelector(".out").checked = !!item.out;
     $("plans").appendChild(card);
   });
@@ -146,9 +155,19 @@ $("logout").onclick = () => {
 
 $("save").onclick = async () => {
   const cards = [...$("plans").children];
-  const plans = cards.map((c) => ({ price: price(c.querySelector(".price").value), out: c.querySelector(".out").checked }));
-  const bad = plans.findIndex((p) => !p.price);
-  if (bad >= 0) return say("❌ قیمت «" + PLANS[bad][0] + "» درست نیست. فقط عدد بنویس.");
+  const plans = cards.map((c) => {
+    const plan = {};
+    TEXTS.forEach(([key]) => { plan[key] = persian(c.querySelector("." + key).value); });
+    plan.price = price(c.querySelector(".price").value);
+    plan.out = c.querySelector(".out").checked;
+    return plan;
+  });
+  const number = (i) => "پلن " + (i + 1).toLocaleString("fa-IR");
+  for (const [i, plan] of plans.entries()) {
+    const empty = TEXTS.find(([key]) => !plan[key]);
+    if (empty) return say("❌ " + empty[1] + " تو " + number(i) + " خالیه.");
+    if (!plan.price) return say("❌ قیمت " + number(i) + " درست نیست. فقط عدد بنویس.");
+  }
   const text = JSON.stringify({ notice: $("notice").value.trim(), plans }, null, 2);
   $("save").disabled = true;
   say("در حال ذخیره...");
@@ -158,7 +177,7 @@ $("save").onclick = async () => {
     const sha = current.ok ? (await current.json()).sha : undefined;
     const res = await github({ method: "PUT", body: JSON.stringify({ message: "تغییر قیمت و موجودی", content: encode(text), sha }) });
     if (!res.ok) return say(problem(res.status));
-    cards.forEach((c, i) => { c.querySelector(".price").value = plans[i].price; });
+    render({ plans, notice: $("notice").value.trim() });
     say("✅ ذخیره شد. سایت تا ۱ الی ۲ دقیقه‌ی دیگه عوض می‌شه.");
   } catch (e) {
     say("❌ ذخیره نشد. اینترنت رو چک کن.");

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>پی نت | PNet</title>
+<title>پی نت | PNet</title><link rel="apple-touch-icon" href="pnet-icon.png"><link rel="icon" type="image/png" sizes="512x512" href="pnet-icon.png"><meta name="apple-mobile-web-app-title" content="پی نت">
 <style>
 :root{--bg:#f5f8fc;--card:#ffffff;--line:#dfe7f2;--text:#14233b;--muted:#556580;--main:#1666d9;--soft:#1359bd;--gold:#0b7a55}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -293,6 +293,10 @@ document.addEventListener("click", e => {
         const card = cards[i];
         if (!card) return;
         if (item.price) card.querySelector(".price").textContent = item.price + " تومان";
+        const rows = card.querySelectorAll("li");
+        if (item.name) card.querySelector("h3").textContent = item.name;
+        if (item.volume) rows[0].textContent = item.volume;
+        if (item.duration) rows[1].textContent = item.duration;
         if (!item.out) return;
         const a = card.querySelector(".order");
         a.removeAttribute("href");
