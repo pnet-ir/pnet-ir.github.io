@@ -1,0 +1,33 @@
+{
+  "notice": "ویژه",
+  "plans": [
+    {
+      "price": "۵۵٬۰۰۰",
+      "out": false
+    },
+    {
+      "price": "۱۴۵٬۰۰۰",
+      "out": false
+    },
+    {
+      "price": "۲۸۵٬۰۰۰",
+      "out": false
+    },
+    {
+      "price": "۴۳۰٬۰۰۰",
+      "out": false
+    },
+    {
+      "price": "۴۵۰٬۰۰۰",
+      "out": false
+    },
+    {
+      "price": "۸۵۰٬۰۰۰",
+      "out": false
+    },
+    {
+      "price": "۱٬۲۵۰٬۰۰۰",
+      "out": false
+    }
+  ]
+}
