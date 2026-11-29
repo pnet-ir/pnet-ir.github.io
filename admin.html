@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com">
+<title>مدیریت پی نت</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef4ff;color:#14233f;font-family:Tahoma,system-ui,sans-serif;line-height:1.8}
+main{max-width:480px;margin:auto;padding:16px}
+h1{font-size:1.3rem;text-align:center}
+.card{background:#fff;border:1px solid #c9d9f2;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+label{display:block;font-weight:bold}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;font-size:16px;padding:9px;border:1px solid #b8c8e4;border-radius:10px;margin-top:6px;background:#fff;color:inherit}
+.row{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:normal}
+.row input{width:22px;height:22px}
+button{width:100%;font:inherit;font-weight:bold;font-size:1.05rem;padding:12px;border:0;border-radius:12px;background:#1666d9;color:#fff;margin-top:6px}
+button.ghost{background:transparent;color:#b3261e;font-size:.9rem}
+button:disabled{opacity:.5}
+#msg{position:sticky;bottom:8px;text-align:center;font-weight:bold;padding:10px;border-radius:12px;background:#14233f;color:#fff}
+#msg:empty{display:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>⚙️ مدیریت پی نت</h1>
+
+<section id="login" class="card" hidden>
+  <label>کلید مدیریت (توکن گیت‌هاب)
+    <input id="token" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+  </label>
+  <button id="enter">ورود</button>
+</section>
+
+<section id="panel" hidden>
+  <div id="plans"></div>
+  <div class="card">
+    <label>📢 پیام بالای سایت (خالی = بدون پیام)
+      <textarea id="notice" rows="2" maxlength="200"></textarea>
+    </label>
+  </div>
+  <button id="save">💾 ذخیره</button>
+  <button id="logout" class="ghost">خروج و پاک کردن کلید از این گوشی</button>
+</section>
+
+<p id="msg"></p>
+</main>
+<script>
+const API = "https://api.github.com/repos/pnet-ir/pnet-ir.github.io/contents/data.json";
+const PLANS = [
+  ["۵ گیگ، یک‌ماهه", "۵۵٬۰۰۰"],
+  ["۱۵ گیگ، یک‌ماهه", "۱۴۵٬۰۰۰"],
+  ["۳۰ گیگ، یک‌ماهه", "۲۸۵٬۰۰۰"],
+  ["۵۰ گیگ، یک‌ماهه", "۴۳۰٬۰۰۰"],
+  ["۵۰ گیگ، سه‌ماهه", "۴۵۰٬۰۰۰"],
+  ["۱۰۰ گیگ، سه‌ماهه", "۸۵۰٬۰۰۰"],
+  ["۱۵۰ گیگ، شش‌ماهه", "۱٬۲۵۰٬۰۰۰"],
+];
+const $ = (id) => document.getElementById(id);
+const say = (text) => { $("msg").textContent = text; };
+let token = "";
+try { token = localStorage.getItem("pnet-token") || ""; } catch (e) {}
+
+// عدد فارسی یا انگلیسی رو به شکل «۱۴۵٬۰۰۰» درمیاره
+function price(value) {
+  const digits = value
+    .replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 1776)
+    .replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632)
+    .replace(/[,٬،\s]/g, "");
+  return /^[1-9]\d{0,8}$/.test(digits) ? Number(digits).toLocaleString("fa-IR") : null;
+}
+
+const encode = (text) => btoa(String.fromCharCode(...new TextEncoder().encode(text)));
+const decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+
+const github = (options = {}) => fetch(API, {
+  ...options,
+  cache: "no-store",
+  headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" },
+});
+
+function problem(status) {
+  if (status === 401) return "❌ کلید اشتباهه یا تاریخش تموم شده.";
+  if (status === 403 || status === 404) return "❌ این کلید اجازه‌ی ذخیره نداره. Contents باید Read and write باشه.";
+  return "❌ خطا " + status + "؛ دوباره امتحان کن.";
+}
+
+function render(data) {
+  $("plans").textContent = "";
+  PLANS.forEach(([name, original], i) => {
+    const item = (data.plans || [])[i] || {};
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = '<label><span></span><input type="text" class="price" inputmode="numeric" dir="ltr"></label>' +
+      '<label class="row"><input type="checkbox" class="out">ناموجود</label>';
+    card.querySelector("span").textContent = name + " (تومان)";
+    card.querySelector(".price").value = item.price || original;
+    card.querySelector(".out").checked = !!item.out;
+    $("plans").appendChild(card);
+  });
+  $("notice").value = data.notice || "";
+}
+
+function showLogin(message) {
+  $("panel").hidden = true;
+  $("login").hidden = false;
+  say(message || "");
+}
+
+async function start() {
+  say("در حال بارگذاری...");
+  try {
+    const res = await github();
+    if (res.status === 401) return showLogin(problem(401));
+    if (!res.ok && res.status !== 404) return showLogin(problem(res.status));
+    // 404 یعنی هنوز چیزی ذخیره نشده
+    let data = {};
+    if (res.ok) {
+      try { data = JSON.parse(decode((await res.json()).content)); } catch (e) {}
+    }
+    render(data);
+    $("login").hidden = true;
+    $("panel").hidden = false;
+    say("");
+  } catch (e) {
+    showLogin("❌ به گیت‌هاب وصل نشد. اینترنت رو چک کن و دوباره بزن.");
+  }
+}
+
+$("enter").onclick = () => {
+  token = $("token").value.trim();
+  if (!/^[A-Za-z0-9_]+$/.test(token)) return say("❌ کلید رو کامل Paste کن.");
+  try { localStorage.setItem("pnet-token", token); } catch (e) {}
+  $("token").value = "";
+  start();
+};
+
+$("logout").onclick = () => {
+  token = "";
+  try { localStorage.removeItem("pnet-token"); } catch (e) {}
+  showLogin("کلید پاک شد.");
+};
+
+$("save").onclick = async () => {
+  const cards = [...$("plans").children];
+  const plans = cards.map((c) => ({ price: price(c.querySelector(".price").value), out: c.querySelector(".out").checked }));
+  const bad = plans.findIndex((p) => !p.price);
+  if (bad >= 0) return say("❌ قیمت «" + PLANS[bad][0] + "» درست نیست. فقط عدد بنویس.");
+  const text = JSON.stringify({ notice: $("notice").value.trim(), plans }, null, 2);
+  $("save").disabled = true;
+  say("در حال ذخیره...");
+  try {
+    const current = await github();
+    if (!current.ok && current.status !== 404) return say(problem(current.status));
+    const sha = current.ok ? (await current.json()).sha : undefined;
+    const res = await github({ method: "PUT", body: JSON.stringify({ message: "تغییر قیمت و موجودی", content: encode(text), sha }) });
+    if (!res.ok) return say(problem(res.status));
+    cards.forEach((c, i) => { c.querySelector(".price").value = plans[i].price; });
+    say("✅ ذخیره شد. سایت تا ۱ الی ۲ دقیقه‌ی دیگه عوض می‌شه.");
+  } catch (e) {
+    say("❌ ذخیره نشد. اینترنت رو چک کن.");
+  } finally {
+    $("save").disabled = false;
+  }
+};
+
+if (token) start(); else showLogin("");
+</script>
+</body>
+</html>

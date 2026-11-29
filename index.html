@@ -282,5 +282,33 @@ document.addEventListener("click", e => {
     .catch(() => {});
 })();
 </script>
+<script>
+// قیمت‌ها، موجودی و پیام بالای سایت از data.json خونده می‌شن (با admin.html عوض می‌شن)
+(() => {
+  const cards = [...document.querySelectorAll(".plan")].filter(c => c.querySelector(".order"));
+  fetch("data.json?t=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(data => {
+      (data.plans || []).forEach((item, i) => {
+        const card = cards[i];
+        if (!card) return;
+        if (item.price) card.querySelector(".price").textContent = item.price + " تومان";
+        if (!item.out) return;
+        const a = card.querySelector(".order");
+        a.removeAttribute("href");
+        a.textContent = "ناموجود";
+        a.style.cssText = "background:#8a97ad;box-shadow:none;pointer-events:none";
+        card.querySelector(".price").style.opacity = ".5";
+      });
+      if (!data.notice) return;
+      const bar = document.createElement("div");
+      bar.id = "notice";
+      bar.textContent = "📢 " + data.notice;
+      bar.style.cssText = "margin:8px 0;padding:10px 14px;border:2px solid var(--gold);border-radius:14px;font-weight:bold;text-align:center";
+      document.querySelector("main").prepend(bar);
+    })
+    .catch(() => {});
+})();
+</script>
 </body>
 </html>
