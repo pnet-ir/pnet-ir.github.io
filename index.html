@@ -2,109 +2,189 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>پی نت | PNet</title>
 <style>
-:root{--bg:#0b1020;--card:#151c33;--line:#26304f;--text:#eef2ff;--muted:#9aa6c8;--accent:#35d0ba}
+:root{--bg:#f5f8fc;--card:#ffffff;--line:#dfe7f2;--text:#14233b;--muted:#556580;--main:#1666d9;--soft:#1359bd;--gold:#0b7a55}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
-.wrap{max-width:960px;margin:auto;padding:0 16px}
-header{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
-.logo{font-size:1.4rem;font-weight:bold;color:var(--accent)}
+html{scroll-behavior:smooth;overflow-x:clip}
+main{overflow-x:clip}
+body{background:linear-gradient(#e3efff 0,var(--bg) 420px);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;line-height:1.8}
+.wrap{max-width:760px;margin:auto;padding:0 16px}
 a{color:inherit;text-decoration:none}
-.btn{display:inline-block;background:var(--accent);color:#06231f;padding:10px 22px;border-radius:10px;font-weight:bold}
-.hero{text-align:center;padding:64px 0}
-.hero h1{font-size:clamp(1.7rem,6vw,2.8rem);line-height:1.6}
-.hero p{color:var(--muted);margin:12px 0 28px}
-section{padding:32px 0}
-h2{text-align:center;margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
-.card.hot{border-color:var(--accent)}
+header.wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+.logo{font-size:1.3rem;font-weight:bold;color:var(--soft)}
+.btn{display:inline-block;background:var(--main);color:#fff;padding:7px 18px;border-radius:10px;font-weight:bold;box-shadow:0 4px 14px #1666d933;transition:transform .2s}
+.btn:hover,.btn:active{transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:#fff;box-shadow:0 4px 14px #0b7a5533}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:8px;padding:8px;background:#fffffff2;border-block:1px solid var(--line)}
+nav a{color:var(--soft);padding:2px 12px;font-weight:bold}
+.hero{text-align:center;padding:36px 0 22px}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:2px 14px;font-size:.85rem}
+.hero h1{font-size:clamp(1.35rem,5.5vw,2rem);line-height:1.7;margin-top:14px}
+.hero p{color:var(--muted);margin:4px 0 18px}
+section{padding:22px 0;scroll-margin-top:48px}
+h2{text-align:center;font-size:1.25rem;margin-bottom:14px}
+.cat{color:var(--soft);margin:16px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;box-shadow:0 3px 12px #1a3a6b0d}
 .card p,.card li{color:var(--muted)}
-.card ul{list-style:none;margin:12px 0 20px}
-.price{font-size:1.4rem;font-weight:bold;margin-top:8px}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.icon{font-size:1.6rem}
+.plan ul{list-style:none;margin:8px 0 12px;border-top:1px solid var(--line);padding-top:8px}
+.price{font-size:1.1rem;font-weight:bold;color:var(--soft)}
+.hot{border:2px solid var(--gold)}
+.hot .price{color:var(--gold)}
+.tag{position:absolute;top:-11px;right:50%;transform:translateX(50%);background:var(--gold);color:#fff;border-radius:99px;padding:0 10px;font-size:.75rem;font-weight:bold;white-space:nowrap}
+.center{text-align:center;margin-top:16px}
+.guarantee{border:1px solid var(--gold);background:#e7f8f0}
+.guarantee h2{color:var(--gold);margin-bottom:4px}
+ol{list-style:none;counter-reset:n}
+ol li{counter-increment:n;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px}
+ol li::before{content:counter(n,persian);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--main);color:#fff;font-weight:bold}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
 summary{cursor:pointer;font-weight:bold}
-details p{color:var(--muted);margin-top:8px}
-footer{text-align:center;color:var(--muted);padding:32px 16px;border-top:1px solid var(--line)}
-/* اندازه‌های جمع‌وجور */
-body{font-size:14px;line-height:1.7}
-.wrap{max-width:760px}
-header.wrap{padding-top:10px;padding-bottom:10px}
-.logo{font-size:1.15rem}
-.btn{padding:6px 14px;border-radius:8px;font-size:.9rem}
-.hero{padding:28px 0}
-.hero h1{font-size:clamp(1.2rem,4.5vw,1.7rem)}
-.hero p{margin:6px 0 16px}
-section{padding:18px 0}
-h2{font-size:1.15rem;margin-bottom:14px}
-.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.card{padding:14px 10px;border-radius:12px}
-.card ul{margin:6px 0 10px}
-.price{font-size:1.05rem;margin-top:4px}
-details{padding:8px 12px}
-footer{padding:18px 16px}
+details p{color:var(--muted);margin-top:6px}
+footer{text-align:center;color:var(--muted);padding:20px 16px;border-top:1px solid var(--line)}
+h4{margin:14px 0 8px;color:var(--soft)}
+details .btn{margin-top:8px;color:#fff}
+body{overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.btn,.card,summary,nav a{touch-action:manipulation;transition:transform .15s,box-shadow .2s,background-color .2s;user-select:none;-webkit-user-select:none}
+.btn{position:relative;overflow:hidden}
+.btn:active{transform:scale(.93)}
+.card:active{transform:scale(.97);box-shadow:0 0 0 3px #1666d940,0 8px 22px #1666d926}
+nav a{border-radius:99px}
+nav a:active{background:#dcebff;transform:scale(.92)}
+summary{padding:4px 0}
+summary:active{transform:scale(.98)}
+.icon{transition:transform .25s}
+.card:active .icon{transform:scale(1.3) rotate(-8deg)}
+.ripple{position:absolute;border-radius:50%;background:#fff;pointer-events:none}
+nav{gap:2px;padding-inline:4px;align-items:center}
+nav a{padding:3px 8px;white-space:nowrap}
+#theme{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;width:34px;height:34px;flex:none;cursor:pointer;font-size:1rem}
+#theme:active{transform:scale(.88)}
+html.dark{--bg:#0c1422;--card:#152238;--line:#263752;--text:#eef4ff;--muted:#a9b8d0;--soft:#7ab4ff;--gold:#3ddc9f;color-scheme:dark}
+html.dark body{background:linear-gradient(#112545 0,var(--bg) 420px)}
+html.dark nav{background:#0c1422f2}
+html.dark nav a:active{background:#1d3357}
+html.dark .guarantee{background:#12332c}
+html.dark .btn.gold,html.dark .tag{color:#05281b}
+@media (max-width:340px){nav a{padding:3px 4px;font-size:.82rem}}
+.per{font-size:.75rem;color:var(--muted)}
+.btn.fab{position:fixed;z-index:10;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));border-radius:99px;padding:10px 18px;box-shadow:0 6px 20px #0005}
+footer{padding-bottom:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* تحرک پلن‌ها */
+@keyframes float{50%{translate:0 -4px}}
+.plan:active{animation-play-state:paused!important}
+.plan::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#5aa6ff30 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,60%{background-position:150% 0}100%{background-position:-50% 0}}
+.plan.hot{animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 22px #0b7a5566}}
+.fab{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #1666d999}70%,100%{box-shadow:0 0 0 14px #1666d900}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+/* منوی بالا */
+header.wrap{position:sticky;top:0;z-index:20;max-width:none;padding:10px max(16px,calc((100% - 728px)/2));background:var(--bg);border-bottom:1px solid var(--line)}
+.actions{display:flex;gap:8px;align-items:center}
+details.menu{position:relative;margin:0;padding:0;border:0;background:none}
+.menu summary{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 14px}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;top:calc(100% + 8px);left:0;display:flex;flex-direction:column;align-items:stretch;gap:2px;width:210px;max-height:75vh;overflow:auto;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px #0004}
+.menu nav a,.menu #theme{display:block;width:100%;height:auto;padding:9px 12px;border:0;border-radius:9px;background:none;color:var(--text);font:inherit;font-weight:bold;text-align:right;cursor:pointer}
+.menu nav a:active,.menu #theme:active{background:#1666d926}
+.menu #theme{border-top:1px solid var(--line);border-radius:0 0 9px 9px}
+section{scroll-margin-top:64px}
+/* حالت شیشه‌ای */
+:root{--glass:#ffffff8c;--edge:#ffffff;--ring:#1666d933}
+html.dark{--glass:#1b2c4a80;--edge:#ffffff38;--ring:#7ab4ff33}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 5% 20%,#4aa3ff4d 0,transparent 35%),radial-gradient(circle at 95% 50%,#2fd8a63d 0,transparent 35%),radial-gradient(circle at 15% 85%,#6c8cff40 0,transparent 35%),var(--bg)}
+body,html.dark body{background:transparent}
+html{background:var(--bg)}
+body{isolation:isolate}
+.card,ol li,details:not(.menu),.menu summary{background:var(--glass);border:1.5px solid var(--edge);box-shadow:0 0 0 1px var(--ring),inset 0 1px 6px #ffffff40,0 8px 24px #1a3a6b1a;-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}
+.card.hot{border:2px solid var(--gold)}
+.guarantee,html.dark .guarantee{background:var(--glass)}
+header.wrap{background:var(--glass);border-bottom:1.5px solid var(--edge);box-shadow:0 1px 0 var(--ring);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.menu nav,html.dark .menu nav{background:color-mix(in srgb,var(--card) 98%,transparent);border:1.5px solid var(--edge);box-shadow:0 0 0 1px var(--ring),0 14px 34px #0005}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <div class="logo">پی نت</div>
-  <a class="btn order" href="#plans">سفارش</a>
-</header>
-
+<header class="wrap"><div class="logo">پی نت</div><div class="actions"><details class="menu"><summary>☰ منو</summary><nav><a href="#plans">📦 پلن‌ها</a><a href="#steps">🛒 راهنمای خرید</a><a href="#guide">📲 آموزش اتصال</a><a href="#rules">📋 قوانین</a><a href="#faq">❓ سؤالات متداول</a><button id="theme" type="button">🌙 حالت تاریک</button></nav></details><a class="btn order" href="#plans">سفارش</a></div></header>
 <main class="wrap">
   <div class="hero">
+    <span class="badge">🛡️ ۳ روز ضمانت بازگشت وجه</span>
     <h1>سرور پرسرعت با پشتیبانی تلگرامی</h1>
     <p>پلن مناسب خودت رو انتخاب کن و در تلگرام سفارش بده.</p>
     <a class="btn" href="#plans">دیدن پلن‌ها</a>
   </div>
-
-  <section>
-    <h2>چرا پی نت؟</h2>
-    <div class="grid">
-      <div class="card"><h3>راه‌اندازی آسان</h3><p>راهنمای قدم‌به‌قدم برای اتصال</p></div>
-      <div class="card"><h3>پشتیبانی</h3><p>پاسخ‌گویی از طریق تلگرام</p></div>
-      <div class="card"><h3>قیمت شفاف</h3><p>حجم و مدت هر پلن مشخصه</p></div>
-    </div>
-  </section>
-
   <section id="plans">
     <h2>پلن‌ها</h2>
+    <p style="text-align:center;color:var(--muted)">⚡ بعد از واریز، لینک ساب تا ۵ دقیقه ارسال می‌شه.</p>
+    <h3 class="cat">یک‌ماهه</h3>
     <div class="grid">
-      <div class="card"><h3>اقتصادی</h3><div class="price">۱۴۵٬۰۰۰ تومان</div>
-        <ul><li>۱۵ گیگ</li><li>یک‌ماهه</li><li>تک‌کاربره</li></ul><a class="btn order" href="#">سفارش</a></div>
-      <div class="card hot"><h3>استاندارد</h3><div class="price">۲۸۵٬۰۰۰ تومان</div>
-        <ul><li>۳۰ گیگ</li><li>یک‌ماهه</li><li>تک‌کاربره</li></ul><a class="btn order" href="#">سفارش</a></div>
-      <div class="card"><h3>سه‌ماهه</h3><div class="price">۴۵۰٬۰۰۰ تومان</div>
-        <ul><li>۵۰ گیگ</li><li>سه‌ماهه</li><li>تک‌کاربره</li></ul><a class="btn order" href="#">سفارش</a></div>
-      <div class="card"><h3>نامحدود</h3><div class="price">۶۵۰٬۰۰۰ تومان</div>
-        <ul><li>حجم نامحدود</li><li>یک‌ماهه</li><li>تک‌کاربره</li></ul><a class="btn order" href="#">سفارش</a></div>
+      <div class="card plan" style="border:2px solid var(--gold)"><h3>🎁 تست</h3><div class="price" style="color:var(--gold)">رایگان</div>
+        <ul><li>۵۰۰ مگابایت</li><li>۲۴ ساعته</li><li>قبل از خرید</li></ul><a class="btn gold order" href="#plans" data-text="سلام، تست رایگان ۵۰۰ مگابایتی ۲۴ ساعته می‌خوام.">دریافت تست</a></div>
+      <div class="card plan"><h3>شروع</h3><div class="price">۵۵٬۰۰۰ تومان</div>
+        <ul><li>۵ گیگ</li><li>یک‌ماهه</li><li>تک‌کاربره</li></ul><a class="btn order" href="#plans">سفارش</a></div>
+      <div class="card plan"><h3>اقتصادی</h3><div class="price">۱۴۵٬۰۰۰ تومان</div>
+        <ul><li>۱۵ گیگ</li><li>یک‌ماهه</li><li>تک‌کاربره</li></ul><a class="btn order" href="#plans">سفارش</a></div>
+      <div class="card plan hot"><span class="tag">⭐ پیشنهادی</span><h3>استاندارد</h3><div class="price">۲۸۵٬۰۰۰ تومان</div>
+        <ul><li>۳۰ گیگ</li><li>یک‌ماهه</li><li>تک‌کاربره</li></ul><a class="btn order" href="#plans">سفارش</a></div>
+      <div class="card plan"><h3>حرفه‌ای</h3><div class="price">۴۳۰٬۰۰۰ تومان</div>
+        <ul><li>۵۰ گیگ</li><li>یک‌ماهه</li><li>تک‌کاربره</li></ul><a class="btn order" href="#plans">سفارش</a></div>
     </div>
-    <div style="text-align:center;margin-top:14px"><a class="btn order" href="#plans">دریافت تست رایگان</a></div>
-  </section>
-
-  <section id="pay">
-    <h2>پرداخت</h2>
-    <div class="card hot">
-      <p>برای تحویل سریع‌تر، شماره کارت رو در تلگرام بگیرید و بعد از واریز، رسید رو همراه اسم پلن بفرستید.</p>
-      <a class="btn order" href="#">پیام در تلگرام</a>
+    <h3 class="cat">بلندمدت</h3>
+    <div class="grid">
+      <div class="card plan"><h3>سه‌ماهه</h3><div class="price">۴۵۰٬۰۰۰ تومان</div>
+        <ul><li>۵۰ گیگ</li><li>سه‌ماهه</li><li>تک‌کاربره</li></ul><a class="btn order" href="#plans">سفارش</a></div>
+      <div class="card plan"><h3>سه‌ماهه پلاس</h3><div class="price">۸۵۰٬۰۰۰ تومان</div>
+        <ul><li>۱۰۰ گیگ</li><li>سه‌ماهه</li><li>تک‌کاربره</li></ul><a class="btn order" href="#plans">سفارش</a></div>
+      <div class="card plan"><h3>شش‌ماهه</h3><div class="price">۱٬۲۵۰٬۰۰۰ تومان</div>
+        <ul><li>۱۵۰ گیگ</li><li>شش‌ماهه</li><li>تک‌کاربره</li></ul><a class="btn order" href="#plans">سفارش</a></div>
     </div>
+    <div class="card" style="margin-top:16px;border:2px solid var(--main)"><div class="icon">🛠️</div><h3>پلن دلخواه</h3><p>هر چند کاربر یا هر چند گیگ که بخواید، براتون آماده می‌کنیم. کافیه به پشتیبانی پیام بدید.</p><div class="center"><a class="btn order" href="#plans" data-text="سلام، پلن دلخواه می‌خوام.&#10;تعداد کاربر: &#10;حجم (گیگ): ">پیام به پشتیبانی</a></div></div>
+    <div class="card" style="margin-top:16px;border:2px dashed var(--main)"><div class="icon">🎮</div><h3>سرور گیمینگ <bdi>WireGuard</bdi></h3><div class="price">به‌زودی</div></div>
   </section>
-
-  <section>
-    <h2>سؤالات متداول</h2>
-    <details><summary>چطور سفارش بدم؟</summary><p>دکمه‌ی سفارش رو بزن و در تلگرام اسم پلن رو بفرست.</p></details>
-    <details><summary>امکان تست هست؟</summary><p>بله، تست رایگان موجوده. برای دریافتش <a class="order" href="#plans" style="color:var(--accent)">در تلگرام پیام بده</a>.</p></details>
+  <section><div class="card guarantee"><h2>🛡️ ضمانت بازگشت وجه</h2><p>تا ۳ روز مهلت دارید؛ اگه ناراضی بودید، وجه شما برگشت داده می‌شه.</p></div></section>
+  <section><div class="card guarantee"><h2>🌐 قطعی اینترنت بین‌المللی</h2><p>در شرایط قطعی اینترنت بین‌المللی، اگه بتونیم سرور مخصوص راه بندازیم براتون می‌فرستیم؛ اگه نتونیم، مبلغ حجم یا زمان باقی‌مانده رو برمی‌گردونیم.</p></div></section>
+  <section><h2>چرا پی نت؟</h2><div class="grid">
+      <div class="card"><div class="icon">🛡️</div><h3>۳ روز ضمانت</h3><p>بازگشت وجه در صورت نارضایتی</p></div>
+      <div class="card"><div class="icon">💬</div><h3>پشتیبانی تلگرامی</h3><p>مستقیم پیام بده</p></div>
+      <div class="card"><div class="icon">🛠️</div><h3>پلن دلخواه</h3><p>کاربر و حجم به انتخاب خودت</p></div>
+      <div class="card"><div class="icon">📲</div><h3>آموزش اتصال</h3><p>برای آیفون و اندروید</p></div>
+      <div class="card"><div class="icon">🌐</div><h3>تعهد زمان قطعی</h3><p>سرور مخصوص یا بازگشت باقی‌مانده</p></div>
+      <div class="card"><div class="icon">👤</div><h3>بدون ثبت‌نام</h3><p>مستقیم از تلگرام سفارش بده</p></div>
+  </div></section>
+  <section id="steps"><h2>راهنمای خرید</h2><ol><li>پلن دلخواهت رو انتخاب کن.</li><li>دکمه‌ی سفارش رو بزن و پیام آماده رو بفرست.</li><li>شماره کارت رو در تلگرام بگیر و واریز کن.</li><li>رسید رو بفرست؛ لینک ساب تا ۵ دقیقه برات ارسال می‌شه.</li></ol></section>
+  <section id="guide"><h2>📲 راهنمای وارد کردن سرور</h2>
+    <details><summary>📱 V2Box (آیفون)</summary>
+      <p><a class="btn" href="https://apps.apple.com/app/id6446814690" target="_blank" rel="noopener">دانلود از App Store</a></p>
+      <h4>روش ۱: لینک اشتراک (Subscription)</h4><ol><li><span>لینکی که از پشتیبانی گرفتی رو کپی کن.</span></li><li><span>برنامه رو باز کن و پایین صفحه <bdi><b>Configs</b></bdi> رو بزن.</span></li><li><span>دکمه‌ی <bdi><b>+</b></bdi> و بعد <bdi><b>Add Subscription</b></bdi> رو بزن.</span></li><li><span>یه اسم بنویس، لینک رو تو <bdi><b>URL</b></bdi> بذار و <bdi><b>Add Subscribe</b></bdi> رو بزن.</span></li><li><span>یکی از سرورها رو انتخاب کن.</span></li><li><span>برو به <bdi><b>Home</b></bdi> و دکمه‌ی اتصال رو بکش. بار اول <bdi><b>Allow</b></bdi> رو بزن.</span></li></ol>
+      <h4>روش ۲: کانفیگ تکی</h4><ol><li><span>کانفیگ رو کپی کن.</span></li><li><span>تو <bdi><b>Configs</b></bdi> دکمه‌ی <bdi><b>+</b></bdi> رو بزن.</span></li><li><span><bdi><b>Import V2ray URL from Clipboard</b></bdi> رو انتخاب کن.</span></li><li><span>سرور رو انتخاب کن و از <bdi><b>Home</b></bdi> وصل شو.</span></li></ol>
+    </details>
+    <details><summary>🤖 V2Ray / v2rayNG (اندروید)</summary>
+      <p><a class="btn" href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">دانلود از گیت‌هاب رسمی</a></p>
+      <h4>روش ۱: لینک اشتراک (Subscription)</h4><ol><li><span>لینکی که از پشتیبانی گرفتی رو کپی کن.</span></li><li><span>منوی <bdi><b>☰</b></bdi> و بعد <bdi><b>Subscription group setting</b></bdi> رو باز کن.</span></li><li><span><bdi><b>+</b></bdi> رو بزن، اسم رو تو <bdi><b>Remarks</b></bdi> و لینک رو تو <bdi><b>URL</b></bdi> بذار و ذخیره کن.</span></li><li><span>برگرد و از منوی <bdi><b>⋮</b></bdi> گزینه‌ی <bdi><b>Update subscription</b></bdi> رو بزن.</span></li><li><span>سرور رو انتخاب کن و دکمه‌ی اتصال پایین صفحه رو بزن.</span></li><li><span>بار اول اجازه‌ی اتصال VPN رو تأیید کن.</span></li></ol>
+      <h4>روش ۲: کانفیگ تکی</h4><ol><li><span>کانفیگ رو کپی کن.</span></li><li><span>دکمه‌ی <bdi><b>+</b></bdi> بالای صفحه رو بزن.</span></li><li><span><bdi><b>Import config from Clipboard</b></bdi> رو انتخاب کن.</span></li><li><span>سرور رو انتخاب کن و دکمه‌ی اتصال رو بزن.</span></li></ol>
+    </details>
+    <p style="text-align:center;color:var(--muted)">اسم دکمه‌ها ممکنه تو نسخه‌های مختلف کمی فرق کنه. اگه گیر کردی، در تلگرام پیام بده.</p>
+  </section>
+  <section id="pay"><div class="card"><h2>پرداخت</h2><p>برای تحویل سریع‌تر، شماره کارت رو در تلگرام بگیرید و بعد از واریز، رسید رو همراه اسم پلن بفرستید.</p><div class="center"><a class="btn order" href="#pay">پیام در تلگرام</a></div></div></section>
+  <section id="rules"><h2>📋 قوانین</h2><ol><li>پلن‌های آماده تک‌کاربره‌ان؛ برای کاربر بیشتر به پشتیبانی پیام بدید.</li><li>قبل از خرید می‌تونید تست رایگان بگیرید.</li><li>تا ۳ روز مهلت دارید؛ اگه ناراضی بودید، وجه شما برگشت داده می‌شه.</li><li>شماره کارت رو فقط از آیدی ⁦@PNet_Admin⁩ بگیرید.</li><li>بعد از واریز، رسید و اسم پلن رو بفرستید.</li><li>در شرایط قطعی اینترنت بین‌المللی، اگه بتونیم سرور مخصوص راه بندازیم براتون می‌فرستیم؛ اگه نتونیم، مبلغ حجم یا زمان باقی‌مانده رو برمی‌گردونیم.</li><li>اطلاعات سرویس رو در اختیار دیگران نذارید.</li><li>استفاده برای اسپم، حمله یا کلاهبرداری ممنوعه.</li></ol></section>
+  <section id="faq"><h2>سؤالات متداول</h2>
+    <details><summary>چطور سفارش بدم؟</summary><p>دکمه‌ی سفارش پلن رو بزن و پیام آماده رو در تلگرام بفرست.</p></details>
+    <details><summary>امکان تست هست؟</summary><p>بله، تست رایگان ۵۰۰ مگابایتی ۲۴ ساعته موجوده. تو اولین کارت پلن‌ها دکمه‌ی «دریافت تست» رو بزن.</p></details>
+    <details><summary>اگه اینترنت بین‌الملل قطع بشه چی؟</summary><p>در شرایط قطعی اینترنت بین‌المللی، اگه بتونیم سرور مخصوص راه بندازیم براتون می‌فرستیم؛ اگه نتونیم، مبلغ حجم یا زمان باقی‌مانده رو برمی‌گردونیم.</p></details>
+    <details><summary>سرویس کی تحویل داده می‌شه؟</summary><p>بعد از واریز و ارسال رسید، لینک ساب تا ۵ دقیقه ارسال می‌شه.</p></details>
+    <details><summary>اگه راضی نبودم چی؟</summary><p>تا ۳ روز مهلت دارید و در صورت نارضایتی، بازگشت وجه دارید. کافیه در تلگرام پیام بدید.</p></details>
   </section>
 </main>
-
+<a class="btn order fab" href="#plans" data-text="سلام، یه سؤال داشتم." aria-label="پیام در تلگرام">💬 تلگرام</a>
 <footer>پی نت | PNet</footer>
-
 <script>
 // آیدی تلگرام خودت رو بدون @ اینجا بنویس
-const TELEGRAM_ID = "alan_jamali";
+const TELEGRAM_ID = "PNet_Admin";
 if (TELEGRAM_ID) {
   document.querySelectorAll(".order").forEach(a => {
     // متن پیام از روی کارت پلن ساخته می‌شه
@@ -118,9 +198,77 @@ if (TELEGRAM_ID) {
     } else if (a.closest("details") || a.textContent.includes("تست")) {
       text = "سلام، تست رایگان می‌خوام.";
     }
+    if (a.dataset.text) text = a.dataset.text;
     a.href = "https://t.me/" + TELEGRAM_ID + "?text=" + encodeURIComponent(text);
   });
 }
+</script>
+<script>
+// افکت لمس و ظاهر شدن نرم کارت‌ها
+document.addEventListener("touchstart", () => {}, {passive: true});
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
+  document.querySelectorAll(".btn").forEach(btn => btn.addEventListener("pointerdown", e => {
+    const r = btn.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, dot = document.createElement("span");
+    dot.className = "ripple";
+    dot.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    btn.appendChild(dot);
+    dot.animate([{transform: "scale(0)", opacity: .5}, {transform: "scale(1)", opacity: 0}], 500).onfinish = () => dot.remove();
+  }));
+  // حرکت فقط موقع اسکرول؛ جای واقعی عنصر حساب می‌شه تا خود حرکت دوباره تحریکش نکنه
+  const items = [...document.querySelectorAll("main .card, main ol li, main details, main h2, main .cat")];
+  const top = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+  const shown = new Set();
+  let lastY = scrollY, waiting = false;
+  const check = () => {
+    waiting = false;
+    const y = scrollY, down = y >= lastY;
+    lastY = y;
+    items.forEach((el, i) => {
+      if (!el.offsetHeight) return;
+      const start = top(el), end = start + el.offsetHeight;
+      if (end <= y || start >= y + innerHeight) { shown.delete(el); return; }
+      if (shown.has(el) || start > y + innerHeight - 30 || end < y + 90) return;
+      shown.add(el);
+      el.animate([{opacity: .15, translate: `${i % 2 ? -40 : 40}px ${down ? 36 : -36}px`, scale: .9}, {opacity: 1, translate: "0 0", scale: 1}], {duration: 550, easing: "cubic-bezier(.2,.8,.3,1.25)"});
+    });
+  };
+  addEventListener("scroll", () => { if (!waiting) { waiting = true; requestAnimationFrame(check); } }, {passive: true});
+  check();
+}
+</script>
+<script>
+// حالت تاریک؛ انتخاب کاربر روی همین مرورگر ذخیره می‌شه
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme");
+  const set = dark => { root.classList.toggle("dark", dark); btn.textContent = dark ? "☀️ حالت روشن" : "🌙 حالت تاریک"; btn.setAttribute("aria-pressed", dark); };
+  let saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  set(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  btn.addEventListener("click", () => {
+    const dark = !root.classList.contains("dark");
+    set(dark);
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  });
+})();
+</script>
+<script>
+// واکنش فنری کارت‌ها به لمس و لرزش کوتاه (روی گوشی‌هایی که پشتیبانی می‌کنن)
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
+  document.querySelectorAll(".card").forEach(card => card.addEventListener("click", e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    const tilt = s => `perspective(600px) rotateX(${-y * 14 * s}deg) rotateY(${x * 14 * s}deg)`;
+    card.animate([{transform: tilt(0)}, {transform: tilt(1) + " scale(.95)"}, {transform: tilt(-.3) + " scale(1.03)"}, {transform: tilt(0)}], {duration: 500, easing: "ease-out"});
+  }));
+  document.querySelectorAll(".btn, nav a, summary, #theme").forEach(el => el.addEventListener("click", () => { if (navigator.vibrate) navigator.vibrate(12); }));
+}
+</script>
+<script>
+// بستن منو بعد از انتخاب یا لمس بیرون از اون
+document.addEventListener("click", e => {
+  const menu = document.querySelector(".menu");
+  if (!menu.contains(e.target) || e.target.closest("nav a")) menu.open = false;
+});
 </script>
 </body>
 </html>
