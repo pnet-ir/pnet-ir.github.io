@@ -1,31 +1,52 @@
 {
-  "notice": "ویژه",
+  "notice": "",
   "plans": [
     {
+      "name": "شروع",
+      "volume": "۵ گیگ",
+      "duration": "یک‌ماهه",
       "price": "۵۵٬۰۰۰",
       "out": false
     },
     {
+      "name": "اقتصادی",
+      "volume": "۱۵ گیگ",
+      "duration": "یک‌ماهه",
       "price": "۱۴۵٬۰۰۰",
       "out": false
     },
     {
-      "price": "۲۸۵٬۰۰۰",
+      "name": "استاندارد",
+      "volume": "۳۰ گیگ",
+      "duration": "یک‌ماهه",
+      "price": "۲۴۵٬۰۰۰",
       "out": false
     },
     {
+      "name": "حرفه‌ای",
+      "volume": "۵۰ گیگ",
+      "duration": "یک‌ماهه",
       "price": "۴۳۰٬۰۰۰",
       "out": false
     },
     {
+      "name": "سه‌ماهه",
+      "volume": "۵۰ گیگ",
+      "duration": "نامحدود",
       "price": "۴۵۰٬۰۰۰",
       "out": false
     },
     {
+      "name": "سه‌ماهه پلاس",
+      "volume": "۱۰۰ گیگ",
+      "duration": "نامحدود",
       "price": "۸۵۰٬۰۰۰",
       "out": false
     },
     {
+      "name": "شش‌ماهه",
+      "volume": "۱۵۰ گیگ",
+      "duration": "نامحدود",
       "price": "۱٬۲۵۰٬۰۰۰",
       "out": false
     }
