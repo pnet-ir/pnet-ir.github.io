@@ -181,7 +181,7 @@ header.wrap{background:var(--glass);border-bottom:1.5px solid var(--edge);box-sh
   </section>
 </main>
 <a class="btn order fab" href="#plans" data-text="سلام، یه سؤال داشتم." aria-label="پیام در تلگرام">💬 پشتیبانی</a>
-<footer>پی نت | PNet</footer>
+<footer style="position:relative">پی نت | PNet<span id="vc" dir="ltr" style="position:absolute;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));font-size:11px;opacity:.7"></span></footer>
 <script>
 // دکمه‌ها: سفارش، تست و پرداخت به ربات می‌رن؛ پشتیبانی و پلن دلخواه به آیدی پشتیبانی
 const BOT_ID = "PNet_Shop_bot";
@@ -265,6 +265,22 @@ document.addEventListener("click", e => {
   const menu = document.querySelector(".menu");
   if (!menu.contains(e.target) || e.target.closest("nav a")) menu.open = false;
 });
+</script>
+<script>
+// شمارنده‌ی بازدید: هر مرورگر فقط بار اول شمرده می‌شه
+(() => {
+  const el = document.getElementById("vc");
+  if (location.hostname !== "pnet-ir.github.io") return;
+  if (el.animate) el.animate([{opacity: .9}, {opacity: .1}, {opacity: .9}], {duration: 1500, iterations: Infinity});
+  const url = action => "https://abacus.jasoncameron.dev/" + action + "/pnet-ir.github.io/visitors";
+  let seen = false;
+  try { seen = localStorage.getItem("counted") === "1"; } catch (e) {}
+  fetch(url(seen ? "get" : "hit"))
+    .then(r => r.status === 404 ? fetch(url("hit")) : r)
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { el.textContent = Math.max(0, d.value - 1); try { localStorage.setItem("counted", "1"); } catch (e) {} })
+    .catch(() => {});
+})();
 </script>
 </body>
 </html>
