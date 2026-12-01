@@ -2,52 +2,52 @@
   "notice": "",
   "plans": [
     {
-      "name": "شروع",
-      "volume": "۵ گیگ",
-      "duration": "یک‌ماهه",
-      "price": "۵۵٬۰۰۰",
-      "out": false
-    },
-    {
       "name": "اقتصادی",
-      "volume": "۱۵ گیگ",
+      "volume": "۱۰ گیگ مولتی",
       "duration": "یک‌ماهه",
-      "price": "۱۴۵٬۰۰۰",
+      "price": "۶۵٬۰۰۰",
       "out": false
     },
     {
-      "name": "استاندارد",
-      "volume": "۳۰ گیگ",
+      "name": "اقتصادی پلاس",
+      "volume": "۳۰ گیگ مولتی",
       "duration": "یک‌ماهه",
-      "price": "۲۴۵٬۰۰۰",
+      "price": "۱۶۵٬۰۰۰",
       "out": false
     },
     {
-      "name": "حرفه‌ای",
+      "name": "ویژه",
+      "volume": "۱۵ گیگ تک سرور",
+      "duration": "یک‌ماهه",
+      "price": "۱۳۵٬۰۰۰",
+      "out": false
+    },
+    {
+      "name": "ویژه پلاس",
+      "volume": "۳۰ گیگ تک سرور",
+      "duration": "یک‌ماهه",
+      "price": "۲۵۰٬۰۰۰",
+      "out": false
+    },
+    {
+      "name": "آزاد",
+      "volume": "۲۰ گیگ",
+      "duration": "زمان نامحدود",
+      "price": "۲۲۰٬۰۰۰",
+      "out": false
+    },
+    {
+      "name": "آزاد پلاس",
       "volume": "۵۰ گیگ",
-      "duration": "۳ ماهه",
-      "price": "۴۳۰٬۰۰۰",
+      "duration": "زمان نامحدود",
+      "price": "۵۰۰٬۰۰۰",
       "out": false
     },
     {
-      "name": "بدون محدودیت زمانی",
-      "volume": "۵۰ گیگ",
-      "duration": "نامحدود",
-      "price": "۴۵۰٬۰۰۰",
-      "out": false
-    },
-    {
-      "name": "بدون محدودیت زمانی",
+      "name": "آزاد حرفه‌ای",
       "volume": "۱۰۰ گیگ",
-      "duration": "نامحدود",
-      "price": "۸۵۰٬۰۰۰",
-      "out": false
-    },
-    {
-      "name": "بدون محدودیت زمانی",
-      "volume": "۱۵۰ گیگ",
-      "duration": "نامحدود",
-      "price": "۱٬۲۵۰٬۰۰۰",
+      "duration": "زمان نامحدود",
+      "price": "۹۵۰٬۰۰۰",
       "out": false
     }
   ]
